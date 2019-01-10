@@ -16,7 +16,7 @@ $ composer install
 
 Create mandatory directories:
 ```sh
-$ create var upload plugins _data
+$ mkdir var upload plugins _data
 ```
 
 And give appropriate permissions to var, upload, plugins, themes, language, for the user (apache, www-data, ...) who will serve pages:
@@ -24,6 +24,12 @@ And give appropriate permissions to var, upload, plugins, themes, language, for 
 $ sudo setfacl -R -m u:www-data:rwx -m u:`whoami`:rwx var upload plugins themes language _data local
 $ sudo setfacl -dR -m u:www-data:rwx -m u:`whoami`:rwx var upload plugins themes language _data local
 ```
+
+If do not have setfacl command, with debian you just install it with:
+```sh
+# apt install acl
+```
+
 
 You must compile admin assets (css and javascript files):
 ```sh
@@ -70,6 +76,7 @@ server {
         try_files $uri /index.php$is_args$args;
     }
 
+    ## Add following location only for phyxo lower than 1.9.x and lower
     location ~ ^/(ws|i)\.php {
         fastcgi_pass unix:/run/php/php7.2-fpm.sock;
         fastcgi_split_path_info ^(.+\.php)(/.*)$;
